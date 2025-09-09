@@ -43,8 +43,9 @@ module AiRootShield
       # Calculate overall risk score from individual analyzer results
       # @param risk_scores [Array<Integer>] Individual risk scores from analyzers
       # @param factors [Array<String>] Detected risk factors
+      # @param ai_confidence [Float, nil] AI confidence score (0.0-1.0)
       # @return [Integer] Overall risk score (0-100)
-      def calculate_overall_risk(risk_scores, factors)
+      def calculate_overall_risk(risk_scores, factors, ai_confidence: nil)
         return 0 if factors.empty?
 
         # Calculate weighted score based on detected factors
@@ -58,6 +59,12 @@ module AiRootShield
         
         # Apply risk amplification for multiple high-risk factors
         amplified_score = apply_risk_amplification(combined_score, factors)
+        
+        # Apply AI confidence weighting if available
+        if ai_confidence && ai_confidence > 0.5
+          ai_weight = (ai_confidence - 0.5) * 2  # Scale 0.5-1.0 to 0.0-1.0
+          amplified_score *= (1.0 + ai_weight * 0.2)  # Up to 20% boost for high confidence
+        end
         
         # Ensure score is within bounds
         [amplified_score.round, 100].min

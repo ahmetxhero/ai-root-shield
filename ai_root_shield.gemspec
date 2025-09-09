@@ -33,6 +33,8 @@ Gem::Specification.new do |spec|
   spec.add_dependency "json", "~> 2.6"
   spec.add_dependency "digest", "~> 3.1"
   spec.add_dependency "openssl", "~> 3.0"
+  spec.add_dependency "onnxruntime", "~> 0.7"
+  spec.add_dependency "numo-narray", "~> 0.9"
 
   # Development dependencies
   spec.add_development_dependency "bundler", "~> 2.0"

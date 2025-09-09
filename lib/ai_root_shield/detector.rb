@@ -11,12 +11,15 @@ module AiRootShield
       enable_hooking_detection: true,
       enable_integrity_checks: true,
       enable_network_analysis: true,
-      risk_threshold: 50
+      enable_ai_behavioral_analysis: true,
+      risk_threshold: 50,
+      ai_confidence_threshold: 0.7
     }.freeze
 
     def initialize(config = {})
       @config = DEFAULT_CONFIG.merge(config)
       @analyzers = initialize_analyzers
+      @ai_analyzer = AiBehavioralAnalyzer.new if @config[:enable_ai_behavioral_analysis]
     end
 
     # Perform comprehensive device security scan
@@ -27,6 +30,7 @@ module AiRootShield
       
       detected_factors = []
       risk_scores = []
+      ai_result = nil
 
       @analyzers.each do |analyzer|
         next unless analyzer_enabled?(analyzer)
@@ -36,14 +40,36 @@ module AiRootShield
         risk_scores << result[:risk_score]
       end
 
-      overall_risk = RiskCalculator.calculate_overall_risk(risk_scores, detected_factors)
+      # Perform AI behavioral analysis if enabled
+      if @ai_analyzer && @config[:enable_ai_behavioral_analysis]
+        ai_result = @ai_analyzer.analyze(device_data)
+        detected_factors.concat(ai_result[:behavioral_factors])
+        risk_scores << ai_result[:behavioral_risk_score]
+      end
 
-      {
+      overall_risk = RiskCalculator.calculate_overall_risk(
+        risk_scores, 
+        detected_factors,
+        ai_confidence: ai_result&.dig(:ai_confidence)
+      )
+
+      result = {
         risk_score: overall_risk,
         factors: detected_factors.uniq,
         timestamp: Time.now.to_i,
         version: AiRootShield::VERSION
       }
+
+      # Add AI-specific results if available
+      if ai_result
+        result.merge!({
+          ai_confidence: ai_result[:ai_confidence],
+          ml_emulator_score: ai_result[:ml_emulator_score],
+          anomaly_indicators: ai_result[:anomaly_indicators]
+        })
+      end
+
+      result
     end
 
     private
@@ -70,6 +96,8 @@ module AiRootShield
         @config[:enable_integrity_checks]
       when "NetworkAnalyzer"
         @config[:enable_network_analysis]
+      when "AiBehavioralAnalyzer"
+        @config[:enable_ai_behavioral_analysis]
       else
         true
       end

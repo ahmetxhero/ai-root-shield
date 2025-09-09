@@ -7,6 +7,7 @@ require_relative "ai_root_shield/analyzers/emulator_detector"
 require_relative "ai_root_shield/analyzers/hooking_detector"
 require_relative "ai_root_shield/analyzers/integrity_checker"
 require_relative "ai_root_shield/analyzers/network_analyzer"
+require_relative "ai_root_shield/ai_behavioral_analyzer"
 require_relative "ai_root_shield/risk_calculator"
 require_relative "ai_root_shield/device_log_parser"
 

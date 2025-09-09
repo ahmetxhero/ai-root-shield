@@ -10,17 +10,21 @@
 
 An AI-powered Ruby library that performs comprehensive on-device compromise detection for mobile applications without requiring a backend. Protects against root/jailbreak, emulators, hooking frameworks, and provides behavioral risk analysis.
 
-## 🚀 Features
+## Features
 
-- **Root & Jailbreak Detection**: Detects binaries, file system anomalies, SELinux states (Android), DYLD injections (iOS), and system property manipulation
-- **Emulator/Simulator Detection**: Identifies QEMU drivers, missing baseband, sensor entropy anomalies, and virtualized environments
-- **Hooking & Instrumentation Detection**: Flags Frida gadgets, Magisk modules, Xposed frameworks, method swizzling, and debugger attachments
-- **Repackaging & Integrity Checks**: Validates code signatures, DEX hashes, app bundle integrity, and tamper indicators
-- **Network Security Analysis**: Provides TLS pinning helpers and detects custom CA injections or MITM proxies
-- **AI Behavioral Analysis**: Ready for lightweight ONNX model integration for behavioral risk scoring
-- **Offline & Privacy-Preserving**: Works fully offline, requires no cloud connectivity, and collects no PII
+- **Root & Jailbreak Detection**: Comprehensive detection of rooted Android devices and jailbroken iOS devices
+- **Emulator/Simulator Detection**: Identifies virtual devices, emulators, and simulators
+- **Hooking Framework Detection**: Detects Frida, Xposed, Substrate, and other instrumentation tools
+- **Application Integrity Checks**: Validates app signatures and detects repackaging/tampering
+- **Network Security Analysis**: Identifies TLS issues, custom CAs, and MITM tools
+- **AI Behavioral Analysis**: ONNX-powered behavioral pattern analysis with anomaly detection
+- **ML-Based Emulator Detection**: Advanced machine learning techniques for emulator identification
+- **AI Confidence Scoring**: Confidence metrics integrated into risk assessment
+- **Risk Scoring System**: Comprehensive risk assessment with weighted factors (0-100 scale)
+- **CLI Tool**: Command-line interface with multiple output formats
+- **Privacy-First**: Completely offline, no data collection or external dependencies
 
-## 📦 Installation
+## Installation
 
 Add this line to your application's Gemfile:
 
@@ -40,7 +44,7 @@ Or install it yourself as:
 $ gem install ai_root_shield
 ```
 
-## 🔧 Usage
+## Usage
 
 ### Basic Usage
 
@@ -64,7 +68,9 @@ config = {
   enable_hooking_detection: true,
   enable_integrity_checks: true,
   enable_network_analysis: true,
-  risk_threshold: 70
+  enable_ai_behavioral_analysis: true,  # New in v0.2.0
+  risk_threshold: 70,
+  ai_confidence_threshold: 0.7  # New in v0.2.0
 }
 
 result = AiRootShield.scan_device_with_config("device_logs/sample.json", config)
@@ -96,7 +102,32 @@ $ ai_root_shield --no-emulator --no-network device_logs/sample.json
 $ ai_root_shield --help
 ```
 
-## 📊 Risk Scoring
+## AI Behavioral Analysis (New in v0.2.0)
+
+AI Root Shield now includes advanced behavioral analysis powered by ONNX machine learning models:
+
+### Features
+- **File Access Pattern Analysis**: Detects unusual file system access patterns
+- **Sensor Data Consistency**: Validates sensor data against real device behavior
+- **Hardware Fingerprinting**: Advanced hardware characteristic analysis
+- **Process Behavior Analysis**: Monitors process execution patterns
+- **Network Pattern Analysis**: Analyzes network behavior for anomalies
+- **Timing Analysis**: Detects timing-based attack indicators
+- **System Call Entropy**: Analyzes system call distribution patterns
+- **Memory Access Patterns**: Monitors memory usage behavior
+
+### ONNX Model Integration
+
+Place your trained ONNX model at `models/behavioral_model.onnx` for AI-powered analysis. The system falls back to rule-based analysis if no model is available.
+
+```ruby
+# AI analysis is automatically enabled
+result = AiRootShield.scan_device('device_logs.json')
+puts "AI Confidence: #{result[:ai_confidence]}"
+puts "ML Emulator Score: #{result[:ml_emulator_score]}"
+```
+
+## Risk Scoring
 
 The library provides a comprehensive risk score (0-100) based on detected security factors:
 
@@ -115,7 +146,35 @@ The library provides a comprehensive risk score (0-100) based on detected securi
 | Integrity | `REPACKAGED_APP`, `DEX_TAMPERED` | Medium (10-18) |
 | Network | `TLS_UNPINNED`, `MITM_PROXY_DETECTED` | Medium (8-18) |
 
-## 📋 Device Log Format
+## Device Log Format
+
+The library expects device logs in JSON format with the following structure:
+
+```json
+{
+  "risk_score": 85,
+  "factors": [
+    "ROOT_BINARY_DETECTED",
+    "SUPERUSER_APP_INSTALLED",
+    "SELINUX_DISABLED",
+    "EMULATOR_DETECTED",
+    "FRIDA_SERVER_RUNNING",
+    "BEHAVIORAL_ANOMALY_DETECTED",
+    "ML_EMULATOR_CONFIDENCE_HIGH"
+  ],
+  "ai_confidence": 0.92,
+  "ml_emulator_score": 0.87,
+  "anomaly_indicators": [
+    "SUSPICIOUS_FILE_ACCESS_PATTERN",
+    "SENSOR_DATA_INCONSISTENCY",
+    "ABNORMAL_TIMING_PATTERNS"
+  ],
+  "timestamp": 1640995200,
+  "version": "0.2.0"
+}
+```
+
+### Device Log Input Format
 
 The library expects device logs in JSON format with the following structure:
 
@@ -123,22 +182,18 @@ The library expects device logs in JSON format with the following structure:
 {
   "platform": "android",
   "system_info": {
-    "os_version": "Android 11",
-    "kernel_version": "4.19.95-g0123456789ab",
-    "build_fingerprint": "google/flame/flame:11/RQ3A.210905.001/7511028:user/release-keys",
-    "bootloader_status": "unlocked",
-    "selinux_status": "enforcing"
+    "os_version": "11",
+    "api_level": 30,
+    "build_tags": "release-keys"
   },
-  "installed_packages": [
-    {
-      "name": "com.example.app",
-      "signature": "release-keys"
-    }
-  ],
+  "hardware_info": {
+    "model": "Pixel 5",
+    "manufacturer": "Google"
+  },
   "file_system": {
-    "suspicious_files": ["/system/bin/su"],
-    "system_binaries": ["/system/bin/sh"],
-    "writable_system_dirs": []
+    "files": [
+      {"path": "/system/bin/su", "permissions": "755", "owner": "root"}
+    ]
   },
   "running_processes": [
     {

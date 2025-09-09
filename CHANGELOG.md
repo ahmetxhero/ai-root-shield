@@ -8,10 +8,37 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
-- AI behavioral analysis integration (ONNX model support)
 - Enhanced hooking detection for iOS method swizzling
 - Real-time threat monitoring capabilities
 - Custom rule engine for security policies
+
+## [0.2.0] - 2024-01-02
+
+### Added
+- **AI Behavioral Analysis**: ONNX-powered behavioral pattern analysis with anomaly detection
+- **ML-Based Emulator Detection**: Advanced machine learning techniques for emulator identification
+- **AI Confidence Scoring**: Confidence metrics integrated into risk assessment
+- File access pattern analysis with entropy calculation
+- Sensor data consistency validation
+- Hardware fingerprinting with advanced characteristics
+- Process behavior monitoring and analysis
+- Network pattern analysis for anomaly detection
+- Timing analysis for attack indicator detection
+- System call entropy analysis
+- Memory access pattern monitoring
+- ONNX runtime integration with fallback to rule-based analysis
+- AI confidence weighting in overall risk calculation
+- Comprehensive behavioral analysis test suite
+
+### Changed
+- Updated risk calculator to incorporate AI confidence metrics
+- Enhanced detector to support AI behavioral analysis
+- Improved CLI with AI-specific configuration options
+- Updated documentation with AI behavioral analysis features
+
+### Dependencies
+- Added `onnxruntime` for AI model inference
+- Added `numo-narray` for numerical computations
 
 ## [0.1.0] - 2024-09-09
 

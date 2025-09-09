@@ -1,9 +1,11 @@
 PATH
   remote: .
   specs:
-    ai_root_shield (0.1.0)
+    ai_root_shield (0.2.0)
       digest (~> 3.1)
       json (~> 2.6)
+      numo-narray (~> 0.9)
+      onnxruntime (~> 0.7)
       openssl (~> 3.0)
 
 GEM
@@ -14,10 +16,17 @@ GEM
     diff-lcs (1.6.2)
     digest (3.2.0)
     docile (1.4.1)
+    ffi (1.17.2)
+    ffi (1.17.2-arm64-darwin)
     json (2.13.2)
     language_server-protocol (3.17.0.5)
     lint_roller (1.1.0)
     method_source (1.1.0)
+    numo-narray (0.9.2.1)
+    onnxruntime (0.10.0)
+      ffi
+    onnxruntime (0.10.0-arm64-darwin)
+      ffi
     openssl (3.3.0)
     parallel (1.27.0)
     parser (3.3.9.0)
