@@ -19,7 +19,12 @@ class AiRootShieldCLI
       enable_network_analysis: true,
       enable_ai_behavioral_analysis: true,
       enable_rasp_protection: false,
-      rasp_monitoring_time: 5
+      rasp_monitoring_time: 5,
+      policy_file: nil,
+      enable_certificate_pinning: false,
+      enable_proxy_detection: false,
+      target_ip: nil,
+      target_url: nil
     }
   end
 
@@ -40,6 +45,24 @@ class AiRootShieldCLI
     end
 
     begin
+      # Configure enterprise policy if provided
+      if @options[:policy_file]
+        puts "Loading enterprise policy from #{@options[:policy_file]}..." if @options[:verbose]
+        AiRootShield.configure_policy(@options[:policy_file])
+      end
+      
+      # Configure certificate pinning if enabled
+      if @options[:enable_certificate_pinning]
+        puts "Configuring certificate pinning..." if @options[:verbose]
+        AiRootShield.configure_certificate_pinning
+      end
+      
+      # Configure proxy detection if enabled
+      if @options[:enable_proxy_detection]
+        puts "Configuring proxy detection..." if @options[:verbose]
+        AiRootShield.configure_proxy_detection
+      end
+      
       # Start RASP protection if enabled
       if @options[:enable_rasp_protection]
         puts "Starting RASP protection..." if @options[:verbose]
@@ -65,6 +88,11 @@ class AiRootShieldCLI
       # Add RASP status to result if enabled
       if @options[:enable_rasp_protection] && AiRootShield.rasp_active?
         result[:rasp_status] = AiRootShield.rasp_protection.protection_status
+      end
+      
+      # Add security status if verbose
+      if @options[:verbose]
+        result[:security_status] = AiRootShield.security_status
       end
       
       output_result(result)
@@ -136,6 +164,26 @@ class AiRootShieldCLI
         @options[:rasp_monitoring_time] = time
       end
 
+      opts.on("--policy FILE", "Enterprise policy file path") do |file|
+        @options[:policy_file] = file
+      end
+
+      opts.on("--enable-cert-pinning", "Enable certificate pinning validation") do
+        @options[:enable_certificate_pinning] = true
+      end
+
+      opts.on("--enable-proxy-detection", "Enable advanced proxy detection") do
+        @options[:enable_proxy_detection] = true
+      end
+
+      opts.on("--target-ip IP", "Target IP address for network analysis") do |ip|
+        @options[:target_ip] = ip
+      end
+
+      opts.on("--target-url URL", "Target URL for certificate pinning validation") do |url|
+        @options[:target_url] = url
+      end
+
       opts.on("-h", "--help", "Show this help message") do
         puts opts
         exit
@@ -149,7 +197,7 @@ class AiRootShieldCLI
   end
 
   def output_result(result)
-    case @options[:output_format]
+    case @options[:format]
     when "json"
       puts JSON.pretty_generate(result)
     when "text"
@@ -167,6 +215,42 @@ class AiRootShieldCLI
     puts "Version: #{result[:version]}"
     puts ""
     
+    # Display compliance status if available
+    if result[:compliance]
+      puts "Policy Compliance:"
+      puts "  Status: #{result[:compliance][:compliant] ? 'COMPLIANT' : 'NON-COMPLIANT'}"
+      puts "  Policy Version: #{result[:compliance][:policy_version]}"
+      
+      if result[:compliance][:violations].any?
+        puts "  Violations:"
+        result[:compliance][:violations].each do |violation|
+          puts "    • #{violation[:message]} (#{violation[:severity]})"
+        end
+      end
+      puts ""
+    end
+    
+    # Display network analysis if available
+    if result[:network_analysis]
+      puts "Network Security Analysis:"
+      
+      if result[:network_analysis][:proxy_detection]
+        proxy = result[:network_analysis][:proxy_detection]
+        puts "  Proxy Detection: #{proxy[:proxy_detected] ? 'DETECTED' : 'Clean'}"
+        if proxy[:proxy_detected]
+          puts "    Types: #{proxy[:proxy_types].join(', ')}"
+          puts "    Confidence: #{(proxy[:confidence_score] * 100).round}%"
+        end
+      end
+      
+      if result[:network_analysis][:certificate_pinning]
+        pinning = result[:network_analysis][:certificate_pinning]
+        puts "  Certificate Pinning: #{pinning[:valid] ? 'VALID' : 'FAILED'}"
+        puts "    Reason: #{pinning[:reason]}" unless pinning[:valid]
+      end
+      puts ""
+    end
+    
     if result[:factors].any?
       puts "Detected Security Factors:"
       result[:factors].each do |factor|
@@ -183,6 +267,15 @@ class AiRootShieldCLI
       end
     else
       puts "No security threats detected."
+    end
+    
+    # Display RASP status if available
+    if result[:rasp_status]
+      puts ""
+      puts "RASP Protection Status:"
+      puts "  Active: #{result[:rasp_status][:active] ? 'YES' : 'NO'}"
+      puts "  Events Detected: #{result[:rasp_status][:events_detected] || 0}"
+      puts "  Protection Level: #{result[:rasp_status][:protection_level] || 'Standard'}"
     end
   end
 

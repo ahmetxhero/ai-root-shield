@@ -12,6 +12,31 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Real-time threat monitoring capabilities
 - Custom rule engine for security policies
 
+## [0.4.0] - 2024-12-XX
+
+### Added
+- **Advanced Network Security** capabilities
+- Certificate pinning helper with TLS public key pinning integration
+- Advanced proxy detection (VPN, Tor, custom DNS, MITM appliance detection)
+- Enterprise policy management with JSON-based customizable security rules
+- Policy compliance validation and violation reporting
+- Network security analysis integration
+- Support for banking, enterprise, and development policy templates
+- CLI support for network security features (`--enable-cert-pinning`, `--enable-proxy-detection`, `--policy`)
+
+### Enhanced
+- Comprehensive security status reporting across all components
+- Enhanced CLI with network analysis options (`--target-ip`, `--target-url`)
+- Policy-driven risk assessment and compliance checking
+- Real-time network threat detection and reporting
+
+### Technical
+- Certificate chain validation and pin extraction
+- Multi-layered proxy detection (Tor exit nodes, VPN services, MITM appliances)
+- JSON policy definition with inheritance and merging
+- Audit logging and compliance reporting
+- Network analysis integration with existing risk calculation
+
 ## [0.3.0] - 2024-01-03
 
 ### Added

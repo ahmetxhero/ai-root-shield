@@ -8,8 +8,8 @@ Gem::Specification.new do |spec|
   spec.authors = ["Ahmet KAHRAMAN"]
   spec.email = ["ahmetxhero@gmail.com"]
 
-  spec.summary = "AI-powered mobile device compromise detection library"
-  spec.description = "An AI-powered Ruby library that performs on-device compromise detection for mobile applications without requiring a backend. Detects root/jailbreak, emulators, hooking frameworks, and provides behavioral risk analysis."
+  spec.summary = "AI-powered mobile security library with advanced network security and enterprise policy management"
+  spec.description = "An AI-powered Ruby library that performs comprehensive on-device compromise detection for mobile applications. Features include root/jailbreak detection, emulator detection, hooking framework detection, application integrity checks, advanced network security analysis with certificate pinning and proxy detection, enterprise policy management, AI behavioral analysis, and RASP protection - all without requiring a backend."
   spec.homepage = "https://github.com/ahmetxhero/ai-root-shield"
   spec.license = "MIT"
   spec.required_ruby_version = ">= 2.7.0"

@@ -1,0 +1,64 @@
+{
+  "version": "1.0",
+  "name": "Development Environment Policy",
+  "description": "Relaxed policy for development and testing environments",
+  "minimum_security_level": 40,
+  "compliance_rules": {
+    "device_requirements": {
+      "allow_rooted_devices": true,
+      "allow_jailbroken_devices": true,
+      "allow_emulators": true,
+      "require_screen_lock": false,
+      "minimum_os_version": {
+        "android": "7.0",
+        "ios": "11.0"
+      }
+    },
+    "network_security": {
+      "allow_vpn": true,
+      "allow_proxy": true,
+      "allow_tor": false,
+      "require_certificate_pinning": false,
+      "allowed_dns_servers": [],
+      "blocked_dns_servers": [],
+      "require_tls_1_2_minimum": false,
+      "block_self_signed_certificates": false
+    },
+    "application_integrity": {
+      "allow_debug_builds": true,
+      "allow_repackaged_apps": true,
+      "require_code_signing": false,
+      "allowed_certificate_issuers": [],
+      "require_app_store_installation": false,
+      "block_sideloaded_apps": false
+    },
+    "runtime_protection": {
+      "enable_rasp": false,
+      "allow_debugging": true,
+      "allow_hooking_frameworks": true,
+      "enable_tamper_detection": false,
+      "enable_anti_debug": false,
+      "enable_memory_protection": false,
+      "protection_interval": 5000
+    }
+  },
+  "risk_thresholds": {
+    "low": 30,
+    "medium": 60,
+    "high": 80,
+    "critical": 95
+  },
+  "actions": {
+    "on_policy_violation": "log_only",
+    "on_high_risk": "log_only",
+    "on_critical_risk": "alert",
+    "custom_actions": {}
+  },
+  "reporting": {
+    "enable_audit_logs": true,
+    "log_level": "debug",
+    "retention_days": 30,
+    "enable_real_time_alerts": false,
+    "alert_endpoints": []
+  }
+}

@@ -4,6 +4,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Ruby](https://img.shields.io/badge/ruby-%23CC342D.svg?style=flat&logo=ruby&logoColor=white)](https://www.ruby-lang.org/)
 [![Security](https://img.shields.io/badge/security-first-green.svg)](https://github.com/ahmetxhero/ai-root-shield)
+[![Buy Me A Coffee](https://img.shields.io/badge/Buy%20Me%20A%20Coffee-support%20my%20work-FFDD00?style=flat&logo=buy-me-a-coffee&logoColor=black)](https://buymeacoffee.com/ahmetxhero)
 
 > **Created by [Ahmet KAHRAMAN](https://ahmetxhero.web.app)** - Mobile Developer & Cyber Security Expert  
 > *"Security first, innovation always"* 🛡️
@@ -17,11 +18,15 @@ An AI-powered Ruby library that performs comprehensive on-device compromise dete
 - **Hooking Framework Detection**: Detects Frida, Xposed, Substrate, and other instrumentation tools
 - **Application Integrity Checks**: Validates app signatures and detects repackaging/tampering
 - **Network Security Analysis**: Identifies TLS issues, custom CAs, and MITM tools
-- **🆕 RASP Protection**: Runtime Application Self-Protection with real-time threat blocking
-- **🆕 Anti-Debug Mechanisms**: Ptrace, GDB, LLDB detection and blocking
-- **🆕 Anti-Tamper Protection**: Code integrity and memory patch detection
-- **🆕 Dynamic Memory Protection**: Frida injection hook mitigation
-- **🆕 Runtime Integrity Monitor**: Critical function hash validation
+- **🆕 Advanced Network Security**: Certificate pinning helper and comprehensive proxy detection
+- **🆕 Enterprise Policy Management**: JSON-based customizable security rules and compliance validation
+- **🆕 Certificate Pinning Helper**: TLS public key pinning with easy integration
+- **🆕 Advanced Proxy Detection**: VPN, Tor, custom DNS, and MITM appliance detection
+- **RASP Protection**: Runtime Application Self-Protection with real-time threat blocking
+- **Anti-Debug Mechanisms**: Ptrace, GDB, LLDB detection and blocking
+- **Anti-Tamper Protection**: Code integrity and memory patch detection
+- **Dynamic Memory Protection**: Frida injection hook mitigation
+- **Runtime Integrity Monitor**: Critical function hash validation
 - **AI Behavioral Analysis**: ONNX-powered behavioral pattern analysis with anomaly detection
 - **ML-Based Emulator Detection**: Advanced machine learning techniques for emulator identification
 - **AI Confidence Scoring**: Confidence metrics integrated into risk assessment
@@ -132,7 +137,54 @@ puts "AI Confidence: #{result[:ai_confidence]}"
 puts "ML Emulator Score: #{result[:ml_emulator_score]}"
 ```
 
-## RASP Protection (New in v0.3.0)
+## Advanced Network Security & Policy Management (New in v0.4.0)
+
+Enterprise-grade network security and policy management capabilities:
+
+### Features
+- **Certificate Pinning Helper**: Easy TLS public key pinning integration with common CA support
+- **Advanced Proxy Detection**: Comprehensive detection of VPN, Tor, custom DNS, and MITM appliances
+- **Enterprise Policy Management**: JSON-based customizable security rules and compliance validation
+- **Policy Templates**: Pre-built policies for banking, enterprise, and development environments
+- **Compliance Reporting**: Detailed violation tracking and audit logging
+- **Network Analysis Integration**: Real-time network threat detection and assessment
+
+### Usage
+
+```ruby
+# Configure enterprise policy
+AiRootShield.configure_policy('examples/policies/banking_policy.json')
+
+# Set up certificate pinning
+pinning = AiRootShield.configure_certificate_pinning
+pinning.add_pin('api.mybank.com', ['sha256/YLh1dUR9y6Kja30RrAn7JKnbQG/uEtLMkBgFF2Fuihg='])
+
+# Configure proxy detection
+AiRootShield.configure_proxy_detection
+
+# Scan with network analysis
+result = AiRootShield.scan_device_with_config('device_logs.json', {
+  enable_network_analysis: true,
+  target_ip: '192.168.1.100',
+  target_url: 'https://api.mybank.com'
+})
+
+puts "Compliance Status: #{result[:compliance][:compliant] ? 'COMPLIANT' : 'NON-COMPLIANT'}"
+puts "Network Analysis: #{result[:network_analysis]}"
+```
+
+### CLI Usage
+
+```bash
+# Scan with enterprise policy and network security
+$ ai_root_shield --policy examples/policies/banking_policy.json \
+                 --enable-cert-pinning \
+                 --enable-proxy-detection \
+                 --target-url https://api.mybank.com \
+                 --verbose device_logs.json
+```
+
+## RASP Protection (v0.3.0)
 
 Runtime Application Self-Protection provides real-time threat detection and blocking:
 
