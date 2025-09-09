@@ -1,0 +1,93 @@
+{
+  "platform": "android",
+  "system_info": {
+    "os_version": "Android 11",
+    "kernel_version": "4.19.95-g0123456789ab",
+    "build_fingerprint": "google/flame/flame:11/RQ3A.210905.001/7511028:user/test-keys",
+    "bootloader_status": "unlocked",
+    "selinux_status": "permissive",
+    "developer_options": true
+  },
+  "installed_packages": [
+    {
+      "name": "com.topjohnwu.magisk",
+      "signature": "test-keys"
+    },
+    {
+      "name": "eu.chainfire.supersu",
+      "signature": "debug.keystore"
+    },
+    {
+      "name": "com.android.chrome",
+      "signature": "platform.pk8"
+    }
+  ],
+  "file_system": {
+    "suspicious_files": [
+      "/system/bin/su",
+      "/system/xbin/su",
+      "/system/app/Superuser.apk",
+      "/data/local/tmp/frida-server"
+    ],
+    "system_binaries": [
+      "/system/bin/magisk",
+      "/system/xbin/daemonsu"
+    ],
+    "writable_system_dirs": [
+      "/system/app"
+    ]
+  },
+  "running_processes": [
+    {
+      "name": "magisk",
+      "pid": 1234
+    },
+    {
+      "name": "frida-server",
+      "pid": 5678,
+      "loaded_libraries": [
+        "libfrida-gadget.so"
+      ]
+    }
+  ],
+  "network": {
+    "proxy_settings": {
+      "enabled": true,
+      "host": "127.0.0.1",
+      "port": 8080
+    },
+    "vpn_active": false,
+    "certificates": [
+      {
+        "subject": "CN=PortSwigger CA, O=PortSwigger, L=Knaresborough",
+        "issuer": "CN=PortSwigger CA, O=PortSwigger, L=Knaresborough",
+        "user_installed": true
+      }
+    ]
+  },
+  "security": {
+    "screen_lock_enabled": true,
+    "encryption_enabled": true,
+    "unknown_sources": true,
+    "usb_debugging": true
+  },
+  "hardware": {
+    "device_model": "Pixel 4",
+    "manufacturer": "Google",
+    "sensors": ["accelerometer", "gyroscope", "magnetometer"],
+    "baseband_version": "g7250-00042-200421-B-6404797",
+    "serial_number": "HT1ABC123456"
+  },
+  "certificates": [
+    {
+      "subject": "CN=Android Debug, O=Android, C=US",
+      "issuer": "CN=Android Debug, O=Android, C=US",
+      "not_after": "2025-01-01T00:00:00Z"
+    }
+  ],
+  "system_logs": [
+    "magisk: Magisk v23.0 daemon started",
+    "frida: Frida gadget loaded successfully",
+    "xposed: Xposed framework initialized"
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "platform": "android",
+  "system_info": {
+    "os_version": "Android 12",
+    "kernel_version": "5.4.147-android12-9-00009-g277909d0bff5",
+    "build_fingerprint": "google/redfin/redfin:12/SQ3A.220705.003.A1/8672226:user/release-keys",
+    "bootloader_status": "locked",
+    "selinux_status": "enforcing",
+    "developer_options": false
+  },
+  "installed_packages": [
+    {
+      "name": "com.android.chrome",
+      "signature": "release-keys"
+    },
+    {
+      "name": "com.google.android.gms",
+      "signature": "platform"
+    },
+    {
+      "name": "com.whatsapp",
+      "signature": "valid"
+    }
+  ],
+  "file_system": {
+    "suspicious_files": [],
+    "system_binaries": [
+      "/system/bin/sh",
+      "/system/bin/ls"
+    ],
+    "writable_system_dirs": []
+  },
+  "running_processes": [
+    {
+      "name": "zygote",
+      "pid": 123
+    },
+    {
+      "name": "system_server",
+      "pid": 456
+    }
+  ],
+  "network": {
+    "proxy_settings": {
+      "enabled": false
+    },
+    "vpn_active": false,
+    "certificates": []
+  },
+  "security": {
+    "screen_lock_enabled": true,
+    "encryption_enabled": true,
+    "unknown_sources": false,
+    "usb_debugging": false
+  },
+  "hardware": {
+    "device_model": "Pixel 5",
+    "manufacturer": "Google",
+    "sensors": ["accelerometer", "gyroscope", "magnetometer", "proximity", "light"],
+    "baseband_version": "g7250-00168-210528-B-7167256",
+    "serial_number": "1A2B3C4D5E6F"
+  },
+  "certificates": [
+    {
+      "subject": "CN=Google Inc, O=Google Inc, C=US",
+      "issuer": "CN=GeoTrust Global CA, O=GeoTrust Inc., C=US",
+      "not_after": "2025-12-31T23:59:59Z"
+    }
+  ],
+  "system_logs": [
+    "system_server: System ready",
+    "zygote: Process started"
+  ]
+}

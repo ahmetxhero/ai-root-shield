@@ -1,0 +1,155 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+require_relative "../lib/ai_root_shield"
+require "optparse"
+require "json"
+
+# CLI interface for AI Root Shield
+class AiRootShieldCLI
+  def initialize
+    @options = {
+      config: {},
+      output_format: "json",
+      verbose: false
+    }
+  end
+
+  def run(args)
+    parse_options(args)
+    
+    if args.empty?
+      puts "Error: Please provide a device logs file path"
+      puts "Usage: ai_root_shield [options] <device_logs.json>"
+      exit 1
+    end
+
+    device_logs_path = args.first
+    
+    unless File.exist?(device_logs_path)
+      puts "Error: Device logs file not found: #{device_logs_path}"
+      exit 1
+    end
+
+    begin
+      result = AiRootShield.scan_device_with_config(device_logs_path, @options[:config])
+      output_result(result)
+    rescue AiRootShield::Error => e
+      puts "Error: #{e.message}"
+      exit 1
+    rescue StandardError => e
+      puts "Unexpected error: #{e.message}"
+      puts e.backtrace if @options[:verbose]
+      exit 1
+    end
+  end
+
+  private
+
+  def parse_options(args)
+    OptionParser.new do |opts|
+      opts.banner = "Usage: ai_root_shield [options] <device_logs.json>"
+      opts.separator ""
+      opts.separator "Options:"
+
+      opts.on("-f", "--format FORMAT", ["json", "text", "summary"], 
+              "Output format (json, text, summary)") do |format|
+        @options[:output_format] = format
+      end
+
+      opts.on("-v", "--verbose", "Enable verbose output") do
+        @options[:verbose] = true
+      end
+
+      opts.on("-t", "--threshold SCORE", Integer, 
+              "Risk threshold (0-100, default: 50)") do |threshold|
+        @options[:config][:risk_threshold] = threshold
+      end
+
+      opts.on("--no-root", "Disable root detection") do
+        @options[:config][:enable_root_detection] = false
+      end
+
+      opts.on("--no-emulator", "Disable emulator detection") do
+        @options[:config][:enable_emulator_detection] = false
+      end
+
+      opts.on("--no-hooking", "Disable hooking detection") do
+        @options[:config][:enable_hooking_detection] = false
+      end
+
+      opts.on("--no-integrity", "Disable integrity checks") do
+        @options[:config][:enable_integrity_checks] = false
+      end
+
+      opts.on("--no-network", "Disable network analysis") do
+        @options[:config][:enable_network_analysis] = false
+      end
+
+      opts.on("-h", "--help", "Show this help message") do
+        puts opts
+        exit
+      end
+
+      opts.on("--version", "Show version") do
+        puts "AI Root Shield v#{AiRootShield::VERSION}"
+        exit
+      end
+    end.parse!(args)
+  end
+
+  def output_result(result)
+    case @options[:output_format]
+    when "json"
+      puts JSON.pretty_generate(result)
+    when "text"
+      output_text_format(result)
+    when "summary"
+      output_summary_format(result)
+    end
+  end
+
+  def output_text_format(result)
+    puts "AI Root Shield Security Scan Results"
+    puts "=" * 40
+    puts "Risk Score: #{result[:risk_score]}/100 (#{AiRootShield::RiskCalculator.risk_level_description(result[:risk_score])})"
+    puts "Scan Time: #{Time.at(result[:timestamp]).strftime('%Y-%m-%d %H:%M:%S')}"
+    puts "Version: #{result[:version]}"
+    puts ""
+    
+    if result[:factors].any?
+      puts "Detected Security Factors:"
+      result[:factors].each do |factor|
+        puts "  • #{factor.gsub('_', ' ').downcase.capitalize}"
+      end
+      puts ""
+      
+      recommended_actions = AiRootShield::RiskCalculator.recommended_actions(result[:factors])
+      if recommended_actions.any?
+        puts "Recommended Actions:"
+        recommended_actions.each do |action|
+          puts "  → #{action}"
+        end
+      end
+    else
+      puts "No security threats detected."
+    end
+  end
+
+  def output_summary_format(result)
+    risk_level = AiRootShield::RiskCalculator.risk_level_description(result[:risk_score])
+    
+    puts "Risk Level: #{risk_level} (#{result[:risk_score]}/100)"
+    puts "Threats: #{result[:factors].length} detected"
+    
+    if result[:factors].any?
+      puts "Primary Concerns: #{result[:factors].first(3).join(', ')}"
+    end
+  end
+end
+
+# Run CLI if this file is executed directly
+if __FILE__ == $0
+  cli = AiRootShieldCLI.new
+  cli.run(ARGV)
+end
