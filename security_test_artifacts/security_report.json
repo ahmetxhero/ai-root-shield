@@ -1,0 +1,124 @@
+{
+  "metadata": {
+    "test_suite_version": "1.0",
+    "ai_root_shield_version": "0.5.0",
+    "execution_timestamp": "2025-09-09T21:01:42Z",
+    "ci_environment": "Unknown",
+    "test_configuration": {},
+    "git_information": {
+      "commit_sha": "6a1360b16d119ffcb11973d68aed1fa5ebb58622",
+      "branch": "main",
+      "commit_message": "Release v0.4.0: Add advanced network security and enterprise policy management\n\n- Add certificate pinning helper with common CA support\n- Implement advanced proxy detection (VPN, Tor, custom DNS, MITM)\n- Add enterprise policy management with JSON-based rules\n- Include policy templates for banking, enterprise, and development\n- Add comprehensive network analysis integration\n- Update CLI with new network security options\n- Enhance documentation with new features",
+      "author": "oynaxo"
+    },
+    "build_information": {}
+  },
+  "test_results": [
+    {
+      "test_name": "Android Security Analysis",
+      "platform": "android",
+      "status": "PASSED",
+      "risk_score": 18,
+      "risk_factors": [
+        "TEE_NOT_AVAILABLE",
+        "HARDWARE_KEYSTORE_UNAVAILABLE"
+      ],
+      "details": {
+        "safetynet": {
+          "basic_integrity": true,
+          "cts_profile_match": true,
+          "evaluation_type": "BASIC",
+          "nonce_verified": false,
+          "timestamp": 1640995200000,
+          "advice": [
+            {
+              "type": "SECURITY",
+              "message": "Device has secure lock screen"
+            }
+          ]
+        },
+        "play_integrity": {
+          "device_verdict": [
+            "MEETS_DEVICE_INTEGRITY",
+            "MEETS_BASIC_INTEGRITY"
+          ],
+          "app_verdict": "PLAY_RECOGNIZED",
+          "account_verdict": "LICENSED",
+          "environment_verdict": "MEETS_BASIC_INTEGRITY",
+          "meets_device_integrity": {
+            "meets_device_integrity": true,
+            "meets_basic_integrity": true,
+            "meets_strong_integrity": false
+          },
+          "app_licensing_verdict": "LICENSED"
+        },
+        "hardware_security": {
+          "tee_available": false,
+          "secure_element_available": false,
+          "hardware_keystore": false,
+          "biometric_hardware": {
+            "fingerprint_available": true,
+            "face_available": false,
+            "iris_available": false,
+            "biometric_prompt_supported": false,
+            "hardware_level": "strong",
+            "enrolled_biometrics": 0
+          },
+          "strongbox_available": false,
+          "verified_boot": false,
+          "dm_verity_enabled": false
+        },
+        "system_integrity": {
+          "selinux_enforcing": true,
+          "verified_boot_state": "green",
+          "bootloader_locked": true,
+          "system_partition_verified": true,
+          "vendor_partition_verified": true,
+          "build_tags": {
+            "secure": true,
+            "tags": [
+              "release-keys"
+            ],
+            "has_release_keys": true,
+            "has_test_keys": false,
+            "has_debug_keys": false
+          },
+          "adb_enabled": false,
+          "developer_options_enabled": false
+        }
+      },
+      "recommendations": [],
+      "execution_time": 0.054442
+    },
+    {
+      "test_name": "Cross-Platform Security Analysis",
+      "platform": "cross_platform",
+      "status": "PASSED",
+      "risk_score": 0,
+      "risk_factors": [],
+      "details": {
+        "network_security": {
+          "proxy_enabled": false,
+          "vpn_active": false,
+          "custom_certificates": 0,
+          "tls_version": "1.3"
+        }
+      },
+      "recommendations": [],
+      "execution_time": 0.054453
+    }
+  ],
+  "summary": {
+    "total_tests": 2,
+    "passed": 2,
+    "failed": 0,
+    "warnings": 0,
+    "success_rate": 100.0,
+    "max_risk_score": 18,
+    "overall_status": "SECURE",
+    "total_risk_factors": 2,
+    "critical_risk_factors": [],
+    "execution_time": 0.054473
+  },
+  "artifacts": []
+}

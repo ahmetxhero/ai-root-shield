@@ -1,0 +1,30 @@
+---
+name: AI Root Shield Security Tests
+'on':
+  push:
+    branches:
+    - main
+    - develop
+  pull_request:
+    branches:
+    - main
+jobs:
+  security-tests:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v3
+    - name: Setup Ruby
+      uses: ruby/setup-ruby@v1
+      with:
+        ruby-version: '3.0'
+    - name: Install AI Root Shield
+      run: gem install ai_root_shield
+    - name: Run Security Tests
+      run: ai_root_shield --ci-mode --format json device_logs.json
+    - name: Upload Security Reports
+      uses: actions/upload-artifact@v3
+      if: always()
+      with:
+        name: security-reports
+        path: security_test_artifacts/

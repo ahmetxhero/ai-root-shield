@@ -15,6 +15,21 @@ require_relative "ai_root_shield/certificate_pinning_helper"
 require_relative "ai_root_shield/advanced_proxy_detector"
 require_relative "ai_root_shield/enterprise_policy_manager"
 
+# v0.5.0 Platform-specific security modules
+require_relative "ai_root_shield/platform/android_security_module"
+require_relative "ai_root_shield/platform/ios_security_module"
+require_relative "ai_root_shield/platform/hardware_security_analyzer"
+require_relative "ai_root_shield/platform/unified_report_generator"
+
+# v0.5.0 CI/CD and developer tools
+require_relative "ai_root_shield/ci_cd/security_test_module"
+
+# v0.5.0 Dashboard and visualization
+require_relative "ai_root_shield/dashboard/web_dashboard"
+
+# v0.5.0 Third-party integrations
+require_relative "ai_root_shield/integrations/siem_connector"
+
 module AiRootShield
   class Error < StandardError; end
 
@@ -23,6 +38,12 @@ module AiRootShield
   @policy_manager = nil
   @certificate_pinning = nil
   @proxy_detector = nil
+  @android_module = nil
+  @ios_module = nil
+  @hardware_analyzer = nil
+  @report_generator = nil
+  @ci_cd_module = nil
+  @siem_connector = nil
 
   # Main entry point for device scanning
   # @param device_logs_path [String] Path to device logs JSON file
@@ -133,6 +154,128 @@ module AiRootShield
     @proxy_detector
   end
 
+  # v0.5.0 Platform-specific security analysis
+  # Analyze Android device security using SafetyNet and Play Integrity APIs
+  # @param device_logs [Hash] Device logs data
+  # @param config [Hash] Configuration options
+  # @return [Hash] Android security analysis results
+  def self.analyze_android_security(device_logs, config = {})
+    @android_module ||= Platform::AndroidSecurityModule.new(config)
+    @android_module.analyze_device_security(device_logs)
+  end
+
+  # Analyze iOS device security with advanced jailbreak detection
+  # @param device_logs [Hash] Device logs data
+  # @return [Hash] iOS security analysis results
+  def self.analyze_ios_security(device_logs)
+    @ios_module ||= Platform::IosSecurityModule.new
+    @ios_module.analyze_device_security(device_logs)
+  end
+
+  # Analyze hardware security features (TEE/SE, biometrics)
+  # @param device_logs [Hash] Device logs data
+  # @param platform [String] Platform type ('android' or 'ios')
+  # @return [Hash] Hardware security analysis results
+  def self.analyze_hardware_security(device_logs, platform)
+    @hardware_analyzer ||= Platform::HardwareSecurityAnalyzer.new
+    @hardware_analyzer.analyze_hardware_security(device_logs, platform)
+  end
+
+  # Generate unified cross-platform security report
+  # @param android_results [Hash] Android analysis results
+  # @param ios_results [Hash] iOS analysis results
+  # @param metadata [Hash] Report metadata
+  # @return [Hash] Unified security report
+  def self.generate_unified_report(android_results: nil, ios_results: nil, metadata: {})
+    @report_generator ||= Platform::UnifiedReportGenerator.new
+    @report_generator.generate_unified_report(
+      android_results: android_results,
+      ios_results: ios_results,
+      metadata: metadata
+    )
+  end
+
+  # Run CI/CD security tests
+  # @param device_logs_path [String] Path to device logs file
+  # @param options [Hash] Test configuration options
+  # @return [Hash] CI/CD test results
+  def self.run_ci_cd_tests(device_logs_path, options = {})
+    @ci_cd_module ||= CiCd::SecurityTestModule.new(options)
+    @ci_cd_module.run_security_tests(device_logs_path, options)
+  end
+
+  # Generate CI/CD configuration for specified platform
+  # @param platform [String] CI/CD platform name
+  # @param options [Hash] Configuration options
+  # @return [String] CI/CD configuration content
+  def self.generate_ci_config(platform, options = {})
+    @ci_cd_module ||= CiCd::SecurityTestModule.new
+    @ci_cd_module.generate_ci_config(platform, options)
+  end
+
+  # Configure SIEM integration
+  # @param platform [Symbol] SIEM platform (:splunk, :elastic, etc.)
+  # @param config [Hash] SIEM configuration
+  # @return [Integrations::SiemConnector] SIEM connector instance
+  def self.configure_siem(platform, config = {})
+    @siem_connector = Integrations::SiemConnector.new(platform, config)
+  end
+
+  # Send security events to SIEM
+  # @param analysis_results [Hash] Security analysis results
+  # @param metadata [Hash] Event metadata
+  # @return [Hash] SIEM response
+  def self.send_to_siem(analysis_results, metadata = {})
+    return { error: "SIEM not configured" } unless @siem_connector
+    
+    @siem_connector.send_security_event(analysis_results, metadata)
+  end
+
+  # Start web dashboard
+  # @param port [Integer] Port number
+  def self.start_dashboard(port = 4567)
+    dashboard = AiRootShield::Dashboard::WebDashboard.new
+    dashboard.start(port)
+  end
+
+  # Platform-specific analysis methods for CLI
+  def self.analyze_android_device(device_logs_path, config = {})
+    device_logs = JSON.parse(File.read(device_logs_path))
+    android_module = AiRootShield::Platform::AndroidSecurityModule.new(
+      api_key: config[:safetynet_api_key],
+      package_name: config[:package_name]
+    )
+    android_module.analyze_device_security(device_logs)
+  end
+
+  def self.analyze_ios_device(device_logs_path, config = {})
+    device_logs = JSON.parse(File.read(device_logs_path))
+    ios_module = AiRootShield::Platform::IosSecurityModule.new
+    ios_module.analyze_device_security(device_logs)
+  end
+
+  # CI/CD integration method for CLI
+  def self.run_ci_cd_tests(device_logs_path, config = {})
+    ci_module = AiRootShield::CiCd::SecurityTestModule.new
+    ci_module.run_security_tests(device_logs_path, config)
+  end
+
+  # Generate CI configuration for CLI
+  def self.generate_ci_config(platform)
+    ci_module = AiRootShield::CiCd::SecurityTestModule.new
+    ci_module.generate_ci_config(platform)
+  end
+
+  # Generate unified cross-platform report for CLI
+  def self.generate_unified_report(android_results: nil, ios_results: nil, metadata: {})
+    report_generator = AiRootShield::Platform::UnifiedReportGenerator.new
+    report_generator.generate_unified_report(
+      android_results: android_results,
+      ios_results: ios_results,
+      metadata: metadata
+    )
+  end
+
   # Check if RASP protection is active
   # @return [Boolean] True if RASP protection is active
   def self.rasp_active?
@@ -148,11 +291,19 @@ module AiRootShield
       policy_configured: !@policy_manager.nil?,
       certificate_pinning_configured: !@certificate_pinning.nil?,
       proxy_detection_configured: !@proxy_detector.nil?,
+      siem_configured: !@siem_connector.nil?,
+      platform_modules: {
+        android_module: !@android_module.nil?,
+        ios_module: !@ios_module.nil?,
+        hardware_analyzer: !@hardware_analyzer.nil?,
+        report_generator: !@report_generator.nil?
+      },
       components: {
         rasp: @rasp_protection&.protection_status,
         policy: @policy_manager&.policy_statistics,
         certificate_pinning: @certificate_pinning&.pinning_status,
-        proxy_detection: @proxy_detector&.detection_statistics
+        proxy_detection: @proxy_detector&.detection_statistics,
+        siem: @siem_connector ? { platform: @siem_connector.instance_variable_get(:@platform) } : nil
       }
     }
   end

@@ -1,0 +1,172 @@
+{
+  "platform": "ios",
+  "timestamp": 1640995200,
+  "device_info": {
+    "model": "iPhone 13 Pro",
+    "manufacturer": "Apple",
+    "os_version": "15.6.1",
+    "device_identifier": "iPhone14,3"
+  },
+  "code_signing": {
+    "mainBundleSigned": false,
+    "embeddedProvisioning": true,
+    "teamIdentifier": "ABCD123456",
+    "codeDirectoryHash": "sha256:1234567890abcdef...",
+    "entitlementsValid": false,
+    "signatureVersion": 2,
+    "certificateChainValid": false,
+    "certificate": {
+      "isDevelopment": true,
+      "isDistribution": false,
+      "isEnterprise": false,
+      "isAdhoc": false,
+      "expirationDate": "2024-12-31T23:59:59Z",
+      "issuer": "Apple Development"
+    }
+  },
+  "sandbox": {
+    "containerIntegrity": false,
+    "fileAccessViolations": [
+      "/private/var/mobile/Library/Preferences",
+      "/Applications/Cydia.app"
+    ],
+    "networkAccessViolations": [],
+    "ipcViolations": ["com.apple.springboard"],
+    "entitlementViolations": ["get-task-allow"],
+    "sandboxProfileValid": false
+  },
+  "dyld": {
+    "loadedLibraries": [
+      "/usr/lib/libSystem.B.dylib",
+      "/Library/MobileSubstrate/MobileSubstrate.dylib",
+      "/Library/MobileSubstrate/DynamicLibraries/PreferenceLoader.dylib",
+      "/usr/lib/substitute-inserter.dylib"
+    ],
+    "injectedLibraries": [
+      "/Library/MobileSubstrate/MobileSubstrate.dylib",
+      "/usr/lib/substitute-inserter.dylib"
+    ],
+    "runtimeModifications": [
+      {
+        "library": "MobileSubstrate",
+        "function": "MSHookFunction",
+        "target": "objc_msgSend"
+      }
+    ],
+    "methodSwizzling": {
+      "detected": true,
+      "swizzledMethods": [
+        "UIApplication.openURL:",
+        "NSFileManager.fileExistsAtPath:"
+      ]
+    }
+  },
+  "hardware_security": {
+    "secureEnclaveAvailable": true,
+    "touchIdAvailable": true,
+    "faceIdAvailable": false,
+    "processorType": "A15 Bionic",
+    "secureBootChain": true,
+    "uidAvailable": true,
+    "gidAvailable": true,
+    "biometricKeysProtected": true,
+    "keychainHardwareProtection": true,
+    "sepFirmwareVersion": "4.0.0",
+    "biometrics": {
+      "touchIdEnrolled": true,
+      "faceIdEnrolled": false,
+      "biometricChangesDetected": false,
+      "hardwareTamperDetected": false
+    }
+  },
+  "system_integrity": {
+    "systemVersionAuthentic": false,
+    "kernelIntegrity": false,
+    "amfiEnabled": false,
+    "sipEnabled": false,
+    "codeInjectionProtection": false,
+    "libraryValidation": false,
+    "runtimeProtections": []
+  },
+  "file_system": {
+    "files": [
+      {
+        "path": "/Applications/Cydia.app",
+        "exists": true,
+        "permissions": "755"
+      },
+      {
+        "path": "/Library/MobileSubstrate/MobileSubstrate.dylib",
+        "exists": true,
+        "permissions": "755"
+      },
+      {
+        "path": "/usr/bin/ssh",
+        "exists": true,
+        "permissions": "755"
+      },
+      {
+        "path": "/private/var/lib/cydia",
+        "exists": true,
+        "permissions": "755"
+      },
+      {
+        "path": "/bin/bash",
+        "exists": true,
+        "permissions": "755"
+      }
+    ]
+  },
+  "url_schemes": [
+    "cydia://",
+    "sileo://",
+    "zbra://",
+    "filza://",
+    "activator://"
+  ],
+  "symbolic_links": [
+    {
+      "source": "/Applications",
+      "target": "/var/stash/Applications"
+    },
+    {
+      "source": "/usr/include",
+      "target": "/var/stash/usr/include"
+    }
+  ],
+  "fork_test": {
+    "forkAllowed": true
+  },
+  "system_calls": {
+    "ptraceDetected": true,
+    "sysctlBypass": true,
+    "dlopenHooking": true
+  },
+  "runtime_manipulation": {
+    "methodSwizzlingDetected": true,
+    "classDumpDetected": true,
+    "runtimeInjection": true
+  },
+  "network": {
+    "proxy_enabled": false,
+    "vpn_active": false,
+    "custom_certificates": [],
+    "tls_version": "1.3"
+  },
+  "risk_score": 85,
+  "factors": [
+    "IOS_JAILBREAK_FILES_DETECTED",
+    "IOS_JAILBREAK_URL_SCHEMES_DETECTED", 
+    "IOS_JAILBREAK_LIBRARIES_DETECTED",
+    "IOS_SANDBOX_VIOLATIONS_DETECTED",
+    "IOS_FORK_RESTRICTIONS_BYPASSED",
+    "IOS_MAIN_BUNDLE_NOT_SIGNED",
+    "IOS_INVALID_CERTIFICATE_CHAIN",
+    "IOS_DEVELOPMENT_CERTIFICATE",
+    "IOS_DYLD_INJECTION_DETECTED",
+    "IOS_HOOKING_FRAMEWORKS_DETECTED",
+    "IOS_AMFI_DISABLED",
+    "IOS_SIP_DISABLED",
+    "IOS_LIBRARY_VALIDATION_DISABLED"
+  ]
+}

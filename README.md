@@ -9,28 +9,41 @@
 > **Created by [Ahmet KAHRAMAN](https://ahmetxhero.web.app)** - Mobile Developer & Cyber Security Expert  
 > *"Security first, innovation always"* 🛡️
 
-An AI-powered Ruby library that performs comprehensive on-device compromise detection for mobile applications without requiring a backend. Protects against root/jailbreak, emulators, hooking frameworks, and provides behavioral risk analysis.
+An enterprise-grade AI-powered Ruby library that performs comprehensive cross-platform mobile security analysis. Features advanced platform-specific detection, hardware security validation, CI/CD integration, and enterprise SIEM connectivity - all without requiring a backend.
 
 ## Features
 
+### 🔒 Core Security Detection
 - **Root & Jailbreak Detection**: Comprehensive detection of rooted Android devices and jailbroken iOS devices
 - **Emulator/Simulator Detection**: Identifies virtual devices, emulators, and simulators
 - **Hooking Framework Detection**: Detects Frida, Xposed, Substrate, and other instrumentation tools
 - **Application Integrity Checks**: Validates app signatures and detects repackaging/tampering
 - **Network Security Analysis**: Identifies TLS issues, custom CAs, and MITM tools
-- **🆕 Advanced Network Security**: Certificate pinning helper and comprehensive proxy detection
-- **🆕 Enterprise Policy Management**: JSON-based customizable security rules and compliance validation
-- **🆕 Certificate Pinning Helper**: TLS public key pinning with easy integration
-- **🆕 Advanced Proxy Detection**: VPN, Tor, custom DNS, and MITM appliance detection
+
+### 🆕 v0.5.0 Platform-Specific Security Modules
+- **Android SafetyNet & Play Integrity API**: Native Google security API integration
+- **iOS Advanced Jailbreak Detection**: DYLD injection, sandbox escape, code signing validation
+- **Hardware Security Analysis**: TEE/SE validation, biometric consistency checks
+- **Cross-Platform Unified Reporting**: Standardized security reports across platforms
+
+### 🛠️ Developer Tools & CI/CD Integration
+- **CI/CD Security Testing Module**: Automated security tests for GitHub Actions, GitLab CI, Jenkins
+- **Web Dashboard**: Optional GUI for log analysis and risk visualization
+- **Risk Score Visualization**: Interactive charts, timelines, and heatmaps
+- **SIEM/SOC Integrations**: Splunk, Elastic Stack, QRadar, Sentinel, Sumo Logic, Datadog
+
+### 🔐 Advanced Security Features
+- **Certificate Pinning Helper**: TLS public key pinning with common CA support
+- **Advanced Proxy Detection**: VPN, Tor, custom DNS, and MITM appliance detection
+- **Enterprise Policy Management**: JSON-based customizable security rules and compliance
 - **RASP Protection**: Runtime Application Self-Protection with real-time threat blocking
-- **Anti-Debug Mechanisms**: Ptrace, GDB, LLDB detection and blocking
-- **Anti-Tamper Protection**: Code integrity and memory patch detection
-- **Dynamic Memory Protection**: Frida injection hook mitigation
-- **Runtime Integrity Monitor**: Critical function hash validation
 - **AI Behavioral Analysis**: ONNX-powered behavioral pattern analysis with anomaly detection
-- **ML-Based Emulator Detection**: Advanced machine learning techniques for emulator identification
-- **AI Confidence Scoring**: Confidence metrics integrated into risk assessment
+- **Hardware Attestation**: Android Key Attestation and iOS Device Check integration
+
+### 📊 Enterprise Features
+- **Compliance Frameworks**: OWASP MASVS, NIST, ISO 27001, PCI DSS, GDPR support
 - **Risk Scoring System**: Comprehensive risk assessment with weighted factors (0-100 scale)
+- **Threat Intelligence**: IoC extraction and attack vector identification
 - **CLI Tool**: Command-line interface with multiple output formats
 - **Privacy-First**: Completely offline, no data collection or external dependencies
 
@@ -68,6 +81,50 @@ puts result[:risk_score]  # => 87
 puts result[:factors]     # => ["ROOT_SU_FOUND", "FRIDA_GADGET", "TLS_UNPINNED"]
 ```
 
+### v0.5.0 Platform-Specific Analysis
+
+```ruby
+require "ai_root_shield"
+
+# Load device logs
+device_logs = JSON.parse(File.read("device_logs/android_device.json"))
+
+# Android-specific security analysis
+android_results = AiRootShield.analyze_android_security(device_logs, {
+  api_key: "your_safetynet_api_key",
+  package_name: "com.yourapp.package"
+})
+
+puts "SafetyNet Basic Integrity: #{android_results[:safetynet][:basic_integrity]}"
+puts "Play Integrity Verdict: #{android_results[:play_integrity][:device_verdict]}"
+puts "Hardware TEE Available: #{android_results[:hardware_security][:tee_available]}"
+
+# iOS-specific security analysis
+ios_logs = JSON.parse(File.read("device_logs/ios_device.json"))
+ios_results = AiRootShield.analyze_ios_security(ios_logs)
+
+puts "Jailbreak Detected: #{ios_results[:jailbreak_detection][:file_system_check][:detected]}"
+puts "Code Signing Valid: #{ios_results[:code_signing][:main_bundle_signed]}"
+puts "Secure Enclave Available: #{ios_results[:hardware_security][:secure_enclave_available]}"
+
+# Hardware security analysis
+hardware_analysis = AiRootShield.analyze_hardware_security(device_logs, 'android')
+puts "Hardware Security Score: #{hardware_analysis[:security_score]}"
+
+# Generate unified cross-platform report
+unified_report = AiRootShield.generate_unified_report(
+  android_results: android_results,
+  ios_results: ios_results,
+  metadata: {
+    app_name: "MySecureApp",
+    app_version: "1.0.0",
+    organization: "MyCompany"
+  }
+)
+
+puts "Overall Risk Level: #{unified_report[:unified_risk_assessment][:risk_level]}"
+```
+
 ### Advanced Configuration
 
 ```ruby
@@ -94,6 +151,76 @@ actions = AiRootShield::RiskCalculator.recommended_actions(result[:factors])
 actions.each { |action| puts "→ #{action}" }
 ```
 
+### CI/CD Integration (New in v0.5.0)
+
+```ruby
+# Run security tests in CI/CD pipeline
+test_results = AiRootShield.run_ci_cd_tests("device_logs/sample.json", {
+  fail_on_high_risk: true,
+  risk_threshold: 70,
+  report_format: 'json',
+  artifacts_path: './security_artifacts'
+})
+
+puts "Pipeline Result: #{test_results[:pipeline_result][:result]}"
+
+# Generate CI/CD configuration
+github_config = AiRootShield.generate_ci_config('github_actions')
+File.write('.github/workflows/security.yml', github_config)
+
+gitlab_config = AiRootShield.generate_ci_config('gitlab_ci')
+File.write('.gitlab-ci.yml', gitlab_config)
+```
+
+### SIEM Integration (New in v0.5.0)
+
+```ruby
+# Configure SIEM connector
+AiRootShield.configure_siem(:splunk, {
+  api_endpoint: 'https://your-splunk-instance.com:8088',
+  api_key: 'your-hec-token',
+  index: 'mobile_security'
+})
+
+# Send security events to SIEM
+analysis_results = AiRootShield.analyze_android_security(device_logs)
+AiRootShield.send_to_siem(analysis_results, {
+  device_id: 'device-123',
+  user_id: 'user-456',
+  app_version: '1.0.0'
+})
+
+# Configure multiple SIEM platforms
+elastic_connector = AiRootShield.configure_siem(:elastic, {
+  api_endpoint: 'https://your-elastic-cluster.com',
+  api_key: 'your-api-key',
+  index: 'ai-root-shield-events'
+})
+
+datadog_connector = AiRootShield.configure_siem(:datadog, {
+  api_endpoint: 'https://api.datadoghq.com',
+  api_key: 'your-datadog-api-key'
+})
+```
+
+### Web Dashboard (New in v0.5.0)
+
+```ruby
+# Start the web dashboard
+AiRootShield.start_dashboard({
+  port: 4567,
+  bind: '0.0.0.0'
+})
+
+# Dashboard will be available at http://localhost:4567
+# Features:
+# - Real-time security analysis
+# - Risk score visualization
+# - Interactive charts and heatmaps
+# - Historical trend analysis
+# - Compliance reporting
+```
+
 ### CLI Usage
 
 The gem includes a command-line interface:
@@ -101,6 +228,23 @@ The gem includes a command-line interface:
 ```bash
 # Basic scan
 $ ai_root_shield device_logs/sample.json
+
+# Platform-specific analysis
+$ ai_root_shield --platform android --safetynet-api-key YOUR_KEY device_logs/android.json
+$ ai_root_shield --platform ios --enable-jailbreak-detection device_logs/ios.json
+
+# CI/CD mode with artifacts
+$ ai_root_shield --ci-mode --format json --artifacts-path ./reports device_logs/sample.json
+
+# SIEM integration
+$ ai_root_shield --siem splunk --siem-endpoint https://splunk.com:8088 --siem-token TOKEN device_logs/sample.json
+
+# Web dashboard
+$ ai_root_shield --start-dashboard --port 8080
+
+# Generate CI/CD configs
+$ ai_root_shield --generate-ci-config github-actions > .github/workflows/security.yml
+$ ai_root_shield --generate-ci-config gitlab-ci > .gitlab-ci.yml
 
 # With options
 $ ai_root_shield --format text --threshold 60 device_logs/sample.json
@@ -365,9 +509,11 @@ See the `examples/device_logs/` directory for complete examples.
 
 - **v0.1** ✅ Static root/jailbreak checks
 - **v0.2** ✅ Emulator/simulator detection + TLS pinning helper
-- **v0.3** 🔄 AI behavioral model (ONNX inference)
-- **v0.4** 📋 Enhanced hooking/instrumentation detection
-- **v1.0** 🎯 Full compromise detection with comprehensive risk scoring
+- **v0.3** ✅ AI behavioral model (ONNX inference) + RASP protection
+- **v0.4** ✅ Advanced network security + enterprise policy management
+- **v0.5** ✅ Platform-specific modules + CI/CD integration + SIEM connectivity
+- **v0.6** 🔄 Real-time threat feeds + ML model updates
+- **v1.0** 🎯 Enterprise security orchestration platform
 
 ## 🤝 Contributing
 
