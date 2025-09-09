@@ -17,6 +17,11 @@ An AI-powered Ruby library that performs comprehensive on-device compromise dete
 - **Hooking Framework Detection**: Detects Frida, Xposed, Substrate, and other instrumentation tools
 - **Application Integrity Checks**: Validates app signatures and detects repackaging/tampering
 - **Network Security Analysis**: Identifies TLS issues, custom CAs, and MITM tools
+- **🆕 RASP Protection**: Runtime Application Self-Protection with real-time threat blocking
+- **🆕 Anti-Debug Mechanisms**: Ptrace, GDB, LLDB detection and blocking
+- **🆕 Anti-Tamper Protection**: Code integrity and memory patch detection
+- **🆕 Dynamic Memory Protection**: Frida injection hook mitigation
+- **🆕 Runtime Integrity Monitor**: Critical function hash validation
 - **AI Behavioral Analysis**: ONNX-powered behavioral pattern analysis with anomaly detection
 - **ML-Based Emulator Detection**: Advanced machine learning techniques for emulator identification
 - **AI Confidence Scoring**: Confidence metrics integrated into risk assessment
@@ -68,9 +73,9 @@ config = {
   enable_hooking_detection: true,
   enable_integrity_checks: true,
   enable_network_analysis: true,
-  enable_ai_behavioral_analysis: true,  # New in v0.2.0
+  enable_ai_behavioral_analysis: true,  # v0.2.0
   risk_threshold: 70,
-  ai_confidence_threshold: 0.7  # New in v0.2.0
+  ai_confidence_threshold: 0.7  # v0.2.0
 }
 
 result = AiRootShield.scan_device_with_config("device_logs/sample.json", config)
@@ -127,6 +132,55 @@ puts "AI Confidence: #{result[:ai_confidence]}"
 puts "ML Emulator Score: #{result[:ml_emulator_score]}"
 ```
 
+## RASP Protection (New in v0.3.0)
+
+Runtime Application Self-Protection provides real-time threat detection and blocking:
+
+### Features
+- **Anti-Debug Protection**: Detects and blocks ptrace, GDB, LLDB, and other debuggers
+- **Anti-Tamper Protection**: Monitors code integrity and detects memory patches
+- **Dynamic Memory Protection**: Prevents Frida injection and hook attempts
+- **Runtime Integrity Monitor**: Validates critical function hashes in real-time
+- **Real-Time Event Reporting**: Instant alerts for security violations
+
+### Usage
+
+```ruby
+# Start RASP protection
+rasp = AiRootShield.start_rasp_protection(
+  enable_anti_debug: true,
+  enable_anti_tamper: true,
+  enable_memory_protection: true,
+  enable_integrity_monitor: true,
+  enable_real_time_alerts: true,
+  protection_interval: 1.0
+)
+
+# Register event callback
+rasp.on_rasp_event do |event|
+  puts "[RASP] #{event[:type]}: #{event[:message]}"
+  # Take action based on threat type
+end
+
+# Check protection status
+status = rasp.protection_status
+puts "RASP Active: #{status[:active]}"
+puts "Events Detected: #{status[:events_detected]}"
+
+# Stop protection when done
+AiRootShield.stop_rasp_protection
+```
+
+### CLI RASP Support
+
+```bash
+# Enable RASP protection during scan
+$ ai_root_shield --enable-rasp --rasp-time 10 --verbose device_logs.json
+
+# Monitor for 30 seconds with RASP
+$ ai_root_shield --enable-rasp --rasp-time 30 device_logs.json
+```
+
 ## Risk Scoring
 
 The library provides a comprehensive risk score (0-100) based on detected security factors:
@@ -170,7 +224,7 @@ The library expects device logs in JSON format with the following structure:
     "ABNORMAL_TIMING_PATTERNS"
   ],
   "timestamp": 1640995200,
-  "version": "0.2.0"
+  "version": "0.3.0"
 }
 ```
 

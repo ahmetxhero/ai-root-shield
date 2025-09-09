@@ -12,12 +12,36 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Real-time threat monitoring capabilities
 - Custom rule engine for security policies
 
+## [0.3.0] - 2024-01-03
+
+### Added
+- 🛡️ **RASP Protection**: Runtime Application Self-Protection with real-time threat blocking
+- 🛡️ **Anti-Debug Mechanisms**: Ptrace, GDB, LLDB detection and blocking
+- 🛡️ **Anti-Tamper Protection**: Code integrity and memory patch detection
+- 🛡️ **Dynamic Memory Protection**: Frida injection hook mitigation
+- 🛡️ **Runtime Integrity Monitor**: Critical function hash validation
+- 🛡️ **Real-Time Event Reporting**: Instant alerts for security violations
+- CLI RASP support with `--enable-rasp` and `--rasp-time` options
+- Comprehensive RASP test suite with 69 passing tests
+- Process monitoring for debugger detection
+- Memory map analysis for injection detection
+- Code integrity hash validation
+- Event callback system for real-time alerts
+
+### Changed
+- Enhanced CLI with RASP protection options
+- Updated main library interface with RASP methods
+- Improved error handling and protection status reporting
+
+### Dependencies
+- Added `fiddle` for low-level system interactions (Ruby standard library)
+
 ## [0.2.0] - 2024-01-02
 
 ### Added
-- **AI Behavioral Analysis**: ONNX-powered behavioral pattern analysis with anomaly detection
-- **ML-Based Emulator Detection**: Advanced machine learning techniques for emulator identification
-- **AI Confidence Scoring**: Confidence metrics integrated into risk assessment
+- 🤖 **AI Behavioral Analysis**: ONNX-powered behavioral pattern analysis with anomaly detection
+- 🤖 **ML-Based Emulator Detection**: Advanced machine learning techniques for emulator identification
+- 🤖 **AI Confidence Scoring**: Confidence metrics integrated into risk assessment
 - File access pattern analysis with entropy calculation
 - Sensor data consistency validation
 - Hardware fingerprinting with advanced characteristics

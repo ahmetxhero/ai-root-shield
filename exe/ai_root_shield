@@ -1,17 +1,25 @@
 #!/usr/bin/env ruby
 # frozen_string_literal: true
 
-require_relative "../lib/ai_root_shield"
 require "optparse"
 require "json"
+require_relative "../lib/ai_root_shield"
 
-# CLI interface for AI Root Shield
+# Command line interface for AI Root Shield
 class AiRootShieldCLI
   def initialize
     @options = {
-      config: {},
-      output_format: "json",
-      verbose: false
+      format: "json",
+      verbose: false,
+      threshold: 50,
+      enable_root_detection: true,
+      enable_emulator_detection: true,
+      enable_hooking_detection: true,
+      enable_integrity_checks: true,
+      enable_network_analysis: true,
+      enable_ai_behavioral_analysis: true,
+      enable_rasp_protection: false,
+      rasp_monitoring_time: 5
     }
   end
 
@@ -32,8 +40,35 @@ class AiRootShieldCLI
     end
 
     begin
-      result = AiRootShield.scan_device_with_config(device_logs_path, @options[:config])
+      # Start RASP protection if enabled
+      if @options[:enable_rasp_protection]
+        puts "Starting RASP protection..." if @options[:verbose]
+        rasp = AiRootShield.start_rasp_protection(
+          enable_real_time_alerts: @options[:verbose],
+          protection_interval: 0.5
+        )
+        
+        # Set up RASP event logging if verbose
+        if @options[:verbose]
+          rasp.on_rasp_event do |event|
+            puts "[RASP] #{event[:type]}: #{event[:message]}"
+          end
+        end
+        
+        # Monitor for specified time
+        puts "Monitoring with RASP protection for #{@options[:rasp_monitoring_time]} seconds..." if @options[:verbose]
+        sleep(@options[:rasp_monitoring_time])
+      end
+      
+      result = AiRootShield.scan_device_with_config(device_logs_path, @options)
+      
+      # Add RASP status to result if enabled
+      if @options[:enable_rasp_protection] && AiRootShield.rasp_active?
+        result[:rasp_status] = AiRootShield.rasp_protection.protection_status
+      end
+      
       output_result(result)
+      
     rescue AiRootShield::Error => e
       puts "Error: #{e.message}"
       exit 1
@@ -41,6 +76,9 @@ class AiRootShieldCLI
       puts "Unexpected error: #{e.message}"
       puts e.backtrace if @options[:verbose]
       exit 1
+    ensure
+      # Stop RASP protection
+      AiRootShield.stop_rasp_protection if @options[:enable_rasp_protection]
     end
   end
 
@@ -54,7 +92,7 @@ class AiRootShieldCLI
 
       opts.on("-f", "--format FORMAT", ["json", "text", "summary"], 
               "Output format (json, text, summary)") do |format|
-        @options[:output_format] = format
+        @options[:format] = format
       end
 
       opts.on("-v", "--verbose", "Enable verbose output") do
@@ -63,27 +101,39 @@ class AiRootShieldCLI
 
       opts.on("-t", "--threshold SCORE", Integer, 
               "Risk threshold (0-100, default: 50)") do |threshold|
-        @options[:config][:risk_threshold] = threshold
+        @options[:threshold] = threshold
       end
 
       opts.on("--no-root", "Disable root detection") do
-        @options[:config][:enable_root_detection] = false
+        @options[:enable_root_detection] = false
       end
 
       opts.on("--no-emulator", "Disable emulator detection") do
-        @options[:config][:enable_emulator_detection] = false
+        @options[:enable_emulator_detection] = false
       end
 
       opts.on("--no-hooking", "Disable hooking detection") do
-        @options[:config][:enable_hooking_detection] = false
+        @options[:enable_hooking_detection] = false
       end
 
       opts.on("--no-integrity", "Disable integrity checks") do
-        @options[:config][:enable_integrity_checks] = false
+        @options[:enable_integrity_checks] = false
       end
 
       opts.on("--no-network", "Disable network analysis") do
-        @options[:config][:enable_network_analysis] = false
+        @options[:enable_network_analysis] = false
+      end
+
+      opts.on("--no-ai", "Disable AI behavioral analysis") do
+        @options[:enable_ai_behavioral_analysis] = false
+      end
+
+      opts.on("--enable-rasp", "Enable RASP protection during scan") do
+        @options[:enable_rasp_protection] = true
+      end
+
+      opts.on("--rasp-time SECONDS", Integer, "RASP monitoring time in seconds (default: 5)") do |time|
+        @options[:rasp_monitoring_time] = time
       end
 
       opts.on("-h", "--help", "Show this help message") do
