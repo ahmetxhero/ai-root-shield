@@ -24,8 +24,12 @@ require_relative "ai_root_shield/platform/unified_report_generator"
 # v0.5.0 CI/CD and developer tools
 require_relative "ai_root_shield/ci_cd/security_test_module"
 
-# v0.5.0 Dashboard and visualization
-require_relative "ai_root_shield/dashboard/web_dashboard"
+# v0.5.0 Dashboard and visualization (optional)
+begin
+  require_relative "ai_root_shield/dashboard/web_dashboard"
+rescue LoadError
+  # Dashboard requires sinatra - skip if not available
+end
 
 # v0.5.0 Third-party integrations
 require_relative "ai_root_shield/integrations/siem_connector"

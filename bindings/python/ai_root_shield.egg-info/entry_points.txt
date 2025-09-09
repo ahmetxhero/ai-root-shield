@@ -1,0 +1,2 @@
+[console_scripts]
+ai-root-shield = ai_root_shield:main

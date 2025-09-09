@@ -1,0 +1,9 @@
+README.md
+ai_root_shield.py
+setup.py
+ai_root_shield.egg-info/PKG-INFO
+ai_root_shield.egg-info/SOURCES.txt
+ai_root_shield.egg-info/dependency_links.txt
+ai_root_shield.egg-info/entry_points.txt
+ai_root_shield.egg-info/requires.txt
+ai_root_shield.egg-info/top_level.txt

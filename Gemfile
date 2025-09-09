@@ -13,4 +13,5 @@ gem "yard", "~> 0.9"
 group :development, :test do
   gem "pry", "~> 0.14"
   gem "simplecov", "~> 0.21"
+  gem "webmock", "~> 3.18"
 end

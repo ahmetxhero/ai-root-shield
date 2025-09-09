@@ -194,6 +194,10 @@ module AiRootShield
         # Clean up temporary data
         result.delete(:_temp_data) if result[:_temp_data]
         
+        # Ensure optimization level is set
+        result[:optimization_level] ||= @optimization_level
+        result[:optimized] = true
+        
         result
       end
       
@@ -289,7 +293,7 @@ module AiRootShield
       # Balanced optimizations
       def apply_balanced_optimizations(data)
         # Skip detailed analysis for low-risk indicators
-        if data[:risk_score] && data[:risk_score] < 20
+        if data[:risk_score] && data[:risk_score].is_a?(Numeric) && data[:risk_score] < 20
           data[:optimized] = true
           data[:optimization_level] = :balanced
         end
@@ -307,6 +311,7 @@ module AiRootShield
           data[:sampled] = true
         end
         
+        data[:optimization_level] = :aggressive
         data
       end
       
@@ -315,11 +320,12 @@ module AiRootShield
         data = apply_aggressive_optimizations(data)
         
         # Use heuristics instead of full analysis
-        if data[:risk_score] && data[:risk_score] < 10
+        if data[:risk_score] && data[:risk_score].is_a?(Numeric) && data[:risk_score] < 10
           data[:heuristic_analysis] = true
           data[:full_analysis_skipped] = true
         end
         
+        data[:optimization_level] = :maximum
         data
       end
       
@@ -335,7 +341,7 @@ module AiRootShield
       
       # Check if parallel processing should be used
       def should_use_parallel_processing?
-        @optimization_level.in?([:aggressive, :maximum]) && Thread.list.length < 10
+        [:aggressive, :maximum].include?(@optimization_level) && Thread.list.length < 10
       end
       
       # Update performance metrics

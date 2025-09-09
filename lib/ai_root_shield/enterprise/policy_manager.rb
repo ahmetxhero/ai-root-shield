@@ -634,4 +634,37 @@ module AiRootShield
       end
     end
   end
+
+  # Add missing methods for tests
+  def policy_statistics
+    {
+      total_evaluations: @audit_log.count { |log| log[:event_type] == 'compliance_evaluation' },
+      compliance_rate: calculate_compliance_rate,
+      violation_breakdown: calculate_violation_breakdown
+    }
+  end
+  
+  private
+  
+  def calculate_compliance_rate
+    evaluations = @audit_log.select { |log| log[:event_type] == 'compliance_evaluation' }
+    return 0.0 if evaluations.empty?
+    
+    compliant_count = evaluations.count { |log| log[:details][:compliant] }
+    compliant_count.to_f / evaluations.length
+  end
+  
+  def calculate_violation_breakdown
+    violations = {}
+    @audit_log.each do |log|
+      next unless log[:event_type] == 'compliance_evaluation'
+      next if log[:details][:violations].nil?
+      
+      log[:details][:violations].each do |violation|
+        type = violation[:type]
+        violations[type] = (violations[type] || 0) + 1
+      end
+    end
+    violations
+  end
 end

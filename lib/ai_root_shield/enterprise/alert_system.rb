@@ -3,8 +3,17 @@
 require 'json'
 require 'net/http'
 require 'uri'
-require 'syslog'
 require 'time'
+require 'securerandom'
+require 'monitor'
+
+# Optional syslog support
+begin
+  require 'syslog'
+  SYSLOG_AVAILABLE = true
+rescue LoadError
+  SYSLOG_AVAILABLE = false
+end
 
 module AiRootShield
   module Enterprise
@@ -363,22 +372,15 @@ module AiRootShield
         @config = config
       end
       
-      def send_alert(alert)
-        return { success: false, error: "Syslog not available" } unless Syslog.opened?
+      def write_syslog(alert_data)
+        return { success: false, error: 'Syslog not available' } unless SYSLOG_AVAILABLE
         
-        priority = map_severity_to_syslog(alert[:severity])
-        message = format_syslog_message(alert)
+        facility = @config[:syslog][:facility] || 'local1'
+        severity = alert_data[:severity] || 'info'
+        message = alert_data[:message]
         
-        Syslog.log(priority, message)
-        
-        { success: true, channel: 'syslog', timestamp: Time.now.utc.iso8601 }
-      rescue StandardError => e
-        { success: false, error: e.message, channel: 'syslog' }
-      end
-      
-      private
-      
-      def map_severity_to_syslog(severity)
+        Syslog.open('ai_root_shield', Syslog::LOG_PID, Syslog.const_get("LOG_#{facility.upcase}")) do |s|
+          s.send(Syslog.const_get("LOG_#{severity.upcase}"), message)
         case severity
         when 'emergency'
           Syslog::LOG_EMERG

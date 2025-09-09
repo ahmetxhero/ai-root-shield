@@ -391,28 +391,12 @@ def example_usage():
     # Initialize AI Root Shield
     ars = AIRootShield()
     
-    # Example device logs
-    android_logs = {
-        "device_info": {
-            "platform": "Android",
-            "version": "11",
-            "model": "Pixel 5"
-        },
-        "security_checks": {
-            "root_detected": False,
-            "emulator_detected": False,
-            "debugging_enabled": False
-        },
-        "safetynet": {
-            "basicIntegrity": True,
-            "ctsProfileMatch": True
-        }
-    }
-    
     try:
-        # Analyze Android device
-        result = ars.analyze_android_device(android_logs)
-        print(f"Risk Score: {result.risk_score}/100")
+        # Basic analysis
+        result = ars.analyze_device('examples/device_logs/clean_device.json')
+        print(f"Risk Score: {result.risk_score}")
+        print(f"Risk Level: {result.risk_level}")
+        print(f"Platform: {result.platform}")
         print(f"Factors: {result.factors}")
         
         # Enterprise policy evaluation
@@ -424,14 +408,9 @@ def example_usage():
         alert_manager = AlertManager()
         alert_manager.add_webhook_channel('https://example.com/webhook')
         
-        if result.risk_score > 50:
-            alert_results = alert_manager.send_security_alert(result, 'warning')
-            print(f"Alert sent: {alert_results}")
-        
         return True
-        
     except Exception as e:
-        print(f"Error: {e}")
+        print(f"Error in example usage: {e}")
         return False
 
 if __name__ == "__main__":
